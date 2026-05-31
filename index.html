@@ -101,13 +101,14 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
 /* ─── NAVBAR ────────────────────────────────────── */
-nav {
+nav#navbar {
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 1000; padding: 0 60px; height: 72px;
   display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.72) 0%, transparent 100%);
   transition: var(--transition);
 }
-nav.scrolled {
+nav#navbar.scrolled {
   background: rgba(8,8,8,0.97);
   backdrop-filter: blur(24px) saturate(1.5);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
@@ -142,50 +143,19 @@ nav.scrolled {
   color: var(--gray); text-transform: uppercase;
   display: block; margin-top: 2px;
 }
-.nav-links {
-  display: flex; align-items: center; gap: 4px;
-  list-style: none;
-}
-.nav-links li { position: relative; }
-.nav-links a {
-  display: block;
-  padding: 8px 14px;
-  text-decoration: none;
-  font-family: var(--font-narrow);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--gray-light);
-  transition: color 0.2s ease;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute; bottom: 2px; left: 14px; right: 14px;
-  height: 1px; background: var(--gold);
-  transform: scaleX(0); transform-origin: right;
-  transition: transform 0.3s var(--ease);
-}
-.nav-links a:hover, .nav-links a.active { color: var(--white); }
-.nav-links a:hover::after, .nav-links a.active::after {
-  transform: scaleX(1); transform-origin: left;
-}
-.nav-cta {
-  margin-left: 8px;
-  padding: 10px 22px !important;
-  border: 1px solid rgba(201,168,76,0.5) !important;
-  color: var(--gold) !important;
-  letter-spacing: 2.5px !important;
-  transition: var(--transition) !important;
-}
-.nav-cta:hover {
-  background: var(--gold) !important;
-  color: var(--black) !important;
-  border-color: var(--gold) !important;
-}
-.nav-cta::after { display: none !important; }
+/* nav-links removed — replaced by drawer */
+
 .hamburger {
   display: flex; flex-direction: column; gap: 5px;
-  cursor: pointer; padding: 8px; background: none; border: none;
+  cursor: pointer; padding: 10px 12px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.35);
+  position: relative; z-index: 1101;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.hamburger:hover {
+  background: rgba(201,168,76,0.2);
+  border-color: rgba(201,168,76,0.65);
 }
 .hamburger span {
   display: block; width: 22px; height: 1.5px;
@@ -198,23 +168,21 @@ nav.scrolled {
 /* ─── DRAWER MENU ──────────────────────────────── */
 .nav-drawer {
   position: fixed; top: 0; right: 0; bottom: 0;
-  width: min(400px, 100vw);
-  background: rgba(8,8,8,0.98);
-  backdrop-filter: blur(32px) saturate(1.8);
-  -webkit-backdrop-filter: blur(32px) saturate(1.8);
-  border-left: 1px solid rgba(201,168,76,0.12);
-  z-index: 998;
+  width: min(360px, 100vw);
+  background: #0e0e0e;
+  border-left: 1px solid rgba(201,168,76,0.18);
+  z-index: 1100;
   transform: translateX(100%);
   transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   display: flex; flex-direction: column;
-  padding: 90px 0 40px;
+  padding: 80px 0 40px;
   overflow-y: auto;
+  box-shadow: -12px 0 48px rgba(0,0,0,0.7);
 }
 .nav-drawer.open { transform: translateX(0); }
 .nav-drawer-backdrop {
-  position: fixed; inset: 0; z-index: 997;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(2px);
+  position: fixed; inset: 0; z-index: 1099;
+  background: rgba(0,0,0,0.65);
   opacity: 0; pointer-events: none;
   transition: opacity 0.4s ease;
 }
@@ -241,6 +209,8 @@ nav.scrolled {
   transition: color 0.2s ease, padding-left 0.2s ease;
 }
 .drawer-nav-list a:hover, .drawer-nav-list a.active { color: var(--gold); padding-left: 6px; }
+.drawer-nav-list a.drawer-panel-link { color: var(--gray-light); }
+.drawer-nav-list a.drawer-panel-link:hover { color: var(--gold); padding-left: 6px; }
 .drawer-nav-list .nav-cta {
   display: inline-block; margin-top: 14px;
   padding: 12px 28px !important;
@@ -249,34 +219,9 @@ nav.scrolled {
   letter-spacing: 3px !important;
 }
 .drawer-nav-list .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; padding-left: 28px !important; }
-.drawer-extra-items {
-  margin: 0 40px; display: flex; flex-direction: column; gap: 4px;
-}
-.drawer-extra-item {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 0;
-  font-family: var(--font-narrow);
-  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--gray-mid);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  cursor: pointer; background: none; border-left: none; border-right: none; border-top: none; width: 100%;
-  text-align: left;
-  transition: color 0.2s ease, padding-left 0.2s ease;
-  opacity: 0; transform: translateX(20px);
-  transition: opacity 0.35s ease, transform 0.35s ease, color 0.2s ease, padding-left 0.2s ease;
-}
-.nav-drawer.open .drawer-extra-item { opacity: 1; transform: translateX(0); }
-.nav-drawer.open .drawer-extra-item:nth-child(1) { transition-delay: 0.30s; }
-.nav-drawer.open .drawer-extra-item:nth-child(2) { transition-delay: 0.36s; }
-.drawer-extra-item:hover { color: var(--gold); padding-left: 6px; }
-.drawer-extra-item-icon {
-  width: 32px; height: 32px; flex-shrink: 0;
-  border: 1px solid rgba(201,168,76,0.2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-.drawer-extra-item:hover .drawer-extra-item-icon { border-color: var(--gold); background: var(--gold-dim); }
+.nav-drawer.open .drawer-nav-list li:nth-child(6) { transition-delay: 0.30s; }
+.nav-drawer.open .drawer-nav-list li:nth-child(7) { transition-delay: 0.34s; }
+.nav-drawer.open .drawer-nav-list li:nth-child(8) { transition-delay: 0.38s; }
 .drawer-footer {
   margin: auto 40px 0;
   padding-top: 24px;
@@ -288,7 +233,7 @@ nav.scrolled {
 
 /* ─── CONTENT PANEL (mini-ventana) ────────────── */
 .content-panel {
-  position: fixed; inset: 0; z-index: 1001;
+  position: fixed; inset: 0; z-index: 1200;
   display: flex; align-items: center; justify-content: center;
   padding: 20px;
   pointer-events: none; opacity: 0;
@@ -1108,7 +1053,7 @@ footer { background: var(--black); border-top: 1px solid var(--graphite-4); padd
 
 /* ─── RESPONSIVE ─────────────────────────────────── */
 @media (max-width: 1100px) {
-  nav { padding: 0 36px; }
+  nav#navbar { padding: 0 36px; }
   section { padding: 80px 36px; }
   .divider { margin: 0 36px; }
   .stats-section { padding: 60px 36px; }
@@ -1124,8 +1069,8 @@ footer { background: var(--black); border-top: 1px solid var(--graphite-4); padd
 
 @media (max-width: 768px) {
   /* ── NAV ── */
-  nav { padding: 0 20px; height: 64px; }
-  nav.scrolled { height: 56px; }
+  nav#navbar { padding: 0 20px; height: 64px; }
+  nav#navbar.scrolled { height: 56px; }
   .nav-logo-text { font-size: 17px; }
   .nav-logo-sub { font-size: 7.5px; letter-spacing: 2.5px; }
   .nav-logo-icon { width: 38px; height: 38px; }
@@ -1256,27 +1201,19 @@ footer { background: var(--black); border-top: 1px solid var(--graphite-4); padd
 <div class="nav-drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 
 <!-- NAV DRAWER -->
-<nav class="nav-drawer" id="navDrawer" aria-label="Menú principal">
+<div class="nav-drawer" id="navDrawer" role="navigation" aria-label="Menú principal">
   <ul class="drawer-nav-list">
+    <li><a href="#" class="drawer-panel-link" onclick="event.preventDefault(); openPanel('nosotros')">Nosotros</a></li>
     <li><a href="#vehiculos" data-section="vehiculos" onclick="closeDrawer()">Vehículos</a></li>
     <li><a href="#servicios" data-section="servicios" onclick="closeDrawer()">Servicios</a></li>
+    <li><a href="#" class="drawer-panel-link" onclick="event.preventDefault(); openPanel('faq')">Preguntas Frecuentes</a></li>
     <li><a href="#arriendo" data-section="arriendo" onclick="closeDrawer()">Arriendo</a></li>
     <li><a href="#testimonios" data-section="testimonios" onclick="closeDrawer()">Testimonios</a></li>
     <li><a href="#contacto" data-section="contacto" onclick="closeDrawer()">Contacto</a></li>
     <li><a href="https://wa.me/56979537787" target="_blank" rel="noopener" class="nav-cta" onclick="closeDrawer()">WhatsApp</a></li>
   </ul>
-  <div class="drawer-extra-items">
-    <button class="drawer-extra-item" onclick="openPanel('nosotros')">
-      <span class="drawer-extra-item-icon">🏛</span>
-      Nosotros
-    </button>
-    <button class="drawer-extra-item" onclick="openPanel('faq')">
-      <span class="drawer-extra-item-icon">💬</span>
-      Preguntas Frecuentes
-    </button>
-  </div>
   <div class="drawer-footer">CR Automotriz · La Ligua, Chile</div>
-</nav>
+</div>
 
 <!-- NAVBAR -->
 <nav id="navbar" role="navigation" aria-label="Navegación principal">
@@ -1420,7 +1357,7 @@ footer { background: var(--black); border-top: 1px solid var(--graphite-4); padd
 <!-- HERO -->
 <main id="main">
 <section class="hero" id="hero" aria-label="Bienvenida">
-  <video class="hero-video-bg" autoplay muted loop playsinline preload="auto" fetchpriority="high">
+  <video class="hero-video-bg" id="heroVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high" style="opacity:1;">
     <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/q_auto,f_auto/v1780196973/insta_video_11382_uy5ebz.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay" aria-hidden="true"></div>
@@ -1893,6 +1830,18 @@ footer { background: var(--black); border-top: 1px solid var(--graphite-4); padd
 </footer>
 
 <script>
+/* ─── VIDEO AUTOPLAY FORZADO ──────────────────── */
+(function() {
+  const v = document.getElementById('heroVideo');
+  if (!v) return;
+  v.muted = true;
+  const tryPlay = () => v.play().catch(() => {});
+  tryPlay();
+  v.addEventListener('canplay', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+  document.addEventListener('click', tryPlay, { once: true });
+})();
+
 /* ─── CURSOR ──────────────────────────────────── */
 const cursor = document.getElementById('cursor');
 const cursorRing = document.getElementById('cursorRing');
